@@ -1,6 +1,6 @@
 Welcome to the msdintf wiki! This repository contains the FPGA gateware to readout the microstrip detector of the FOOT experiment. The following figure shows the block-diagram of the MSD-interface architecture.
 
-![MSD Block Diagram](https://github.com/PerugiaOverNetDAQ/msdintf/blob/master/doc/img/msdintf_block_diagram.png)
+![MSD Block Diagram](img/msdintf_block_diagram.png)
 
 
 The MSD detector uses the following Front-Ends and ADCs models:

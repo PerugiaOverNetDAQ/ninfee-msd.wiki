@@ -2,7 +2,7 @@ The MSD detector foresees five daisy-chains of two IDE1140s, for a total of 10 F
 
 # IDE1140 Read-Out
 The following figure shows the operations that the GW performs to readout a daisy-chain of two IDE1140s.
-![Readout Operations for a daisy-chain of two IDE1140](https://github.com/PerugiaOverNetDAQ/msdintf/blob/master/doc/img/two_IDE1140_operations.png)
+![Readout Operations for a daisy-chain of two IDE1140](img/readoutChain2.png)
 
 This is the list of the operations:
 1. Wait for a trigger to occur
@@ -25,7 +25,7 @@ Instead of provigind this additional clock cycle, we use the _dReset_ line to re
 
 # AD7276 Operations
 The following figure shows the readout operations for an AD7276 ADC.
-![Readout Operations for an AD7276 ADC](https://github.com/PerugiaOverNetDAQ/msdintf/blob/master/doc/img/AD7276_ro.png)
+![Readout Operations for an AD7276 ADC](img/AD7276_ro.png)
 
 The list of operations is:
 1. Drive low the _cs_b_ line: sample the incoming analog value
@@ -46,13 +46,14 @@ The read-out time can be computed as
 
 From the AD7276 interface implementation, we observe that the total time to convert and readout the ADC is 660 ns. This sets T=660 ns and the total conversion rate to 1.5 Msps.
 Using t<sub>pt</sub>=6.5 us and n<sub>ch</sub>=128, we can simplify the readout time to 
-<img src="https://render.githubusercontent.com/render/math?math={t_{RO} = 131.66 \mu s %2B t_{ab}}#gh-light-mode-only">
+<img src="https://render.githubusercontent.com/render/math?math={t_{RO} = 92.96 \mu s %2B t_{ab}}#gh-light-mode-only">
 <img src="https://render.githubusercontent.com/render/math?math={\color{white}t_{RO} = 92.96 \mu s %2B t_{ab}}#gh-dark-mode-only">
 
 t<sub>RO</sub> for typical t<sub>ab</sub> values are
 | t<sub>ab</sub> (us) | t<sub>RO</sub> (us) | f<sub>trig MAX</sub> (kHz) |
 |----------------|----------------|----------------------|
 | 0              | 92.96          | 10.7                 |
+| 25             | 117.96         | 8.4                  |
 | 40             | 132.96         | 7.5                  |
 |100             | 192.96         | 5.2                  |
 
@@ -66,6 +67,7 @@ If, in future, we move to 3 Msps (or T=330 ns) readout, we would obtain the foll
 | t<sub>ab</sub> (us) | t<sub>RO</sub> (us) | f<sub>trig MAX</sub> (kHz) |
 |----------------|----------------|----------------------|
 | 0              | 49.73          | 20.1                 |
+| 25             | 74.73          | 13.3                 |
 | 40             | 89.73          | 11.1                 |
 |100             | 149.73         | 6.6                  |
 
